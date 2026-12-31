@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>YOMI｜台本編集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body data-page="editor" class="app-body">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="メインメニュー">
+      <a class="brand" href="index.html"><span class="brand-mark material-icons-outlined" aria-hidden="true">graphic_eq</span><span>台本作成</span></a>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <a class="side-link is-active" href="index.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">folder_open</span>プロジェクトを選択</a>
+        <a class="side-link" href="charactersettings.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">groups</span>キャラクター設定</a>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button mobile-menu material-icons-outlined" type="button" aria-label="メニューを開く" aria-controls="app-sidebar" aria-expanded="false">menu</button>
+        <div class="breadcrumbs"><a href="index.html">プロジェクト</a><span class="breadcrumb-separator">/</span><strong id="project-crumb">台本編集</strong></div>
+        <div class="topbar-actions"><span class="save-indicator"><i></i><span id="save-status">保存済み</span></span><a class="topbar-link" href="charactersettings.html"><span class="material-icons-outlined" aria-hidden="true">groups</span> キャラクター設定</a></div>
+      </header>
+      <section class="page-content editor-content">
+        <a class="back-link" href="index.html"><span class="material-icons-outlined" aria-hidden="true">arrow_back</span> プロジェクト一覧へ戻る</a>
+        <div class="editor-title-row">
+          <div class="editor-project-title"><p class="eyebrow"><span class="eyebrow-line"></span> SCRIPT EDITOR</p><input id="editor-title" class="title-input" type="text" maxlength="80" aria-label="プロジェクト名"></div>
+          <div class="export-actions">
+            <button type="button" id="import-csv-button" class="secondary-button"><span class="material-icons-outlined" aria-hidden="true">upload_file</span> CSVを読み込む</button>
+            <button type="button" id="export-txt" class="secondary-button"><span class="material-icons-outlined" aria-hidden="true">download</span> テキスト</button>
+            <button type="button" id="export-csv" class="primary-button"><span class="material-icons-outlined" aria-hidden="true">download</span> YMM4用CSVを書き出し</button>
+            <input id="import-csv-file" class="hidden" type="file" accept=".csv,text/csv" aria-label="読み込むCSVファイル">
+          </div>
+        </div>
+        <div class="editor-summary">
+          <div><span class="summary-icon peach material-icons-outlined" aria-hidden="true">format_list_bulleted</span><span><strong id="editor-line-count">0</strong><small>セリフ</small></span></div>
+          <div><span class="summary-icon mint material-icons-outlined" aria-hidden="true">text_fields</span><span><strong id="editor-char-count">0</strong><small>文字</small></span></div>
+          <div class="editor-summary-hint">セリフは入力と同時に自動保存されます</div>
+        </div>
+        <section class="script-panel">
+          <div class="script-panel-heading"><div><span class="panel-kicker">SCRIPT</span><h2>台本</h2></div></div>
+          <div class="script-columns"><span>話者</span><span>セリフ</span><span class="sr-only">操作</span></div>
+          <div id="script-lines" class="script-lines"></div>
+          <div id="script-empty" class="script-empty hidden"><span class="empty-illustration material-icons-outlined" aria-hidden="true">edit_note</span><h3>最初のセリフを書いてみましょう</h3><p>話者を選び、セリフを入力してください。</p></div>
+          <div class="script-add-footer"><button id="add-line" type="button" class="secondary-button add-line-button"><span class="material-icons-outlined" aria-hidden="true">add</span> セリフを追加</button></div>
+        </section>
+        <p class="export-note"><span class="material-icons-outlined" aria-hidden="true">info_outline</span><span class="export-note-text">CSVは話者名・セリフの2列形式です。読み込みは台本末尾に追加され、未登録の話者は既存キャラクターへ割り当てできます（空欄はナレーション）。</span></p>
+        <div id="app-notice" class="notice hidden" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <div id="speaker-mapping-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="speaker-mapping-title" aria-describedby="speaker-mapping-description">
+    <div class="modal-card speaker-mapping-card">
+      <button type="button" class="modal-close material-icons-outlined" data-close-speaker-mapping aria-label="閉じる">close</button>
+      <h2 id="speaker-mapping-title">未登録の話者を置き換え</h2>
+      <p id="speaker-mapping-description" class="modal-description">CSV内の話者ごとに、この台本で使用するキャラクターを選択してください。</p>
+      <form id="speaker-mapping-form">
+        <div id="speaker-mapping-rows" class="speaker-mapping-rows"></div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" data-close-speaker-mapping>キャンセル</button>
+          <button type="submit" class="primary-button">置き換えて読み込む <span class="material-icons-outlined" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>ymm4台本作成ツール｜キャラクター設定</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body data-page="characters" class="app-body">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="メインメニュー">
+      <a class="brand" href="index.html"><span class="brand-mark material-icons-outlined" aria-hidden="true">graphic_eq</span><span>台本作成</span></a>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <a class="side-link" href="index.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">folder_open</span>プロジェクトを選択</a>
+        <a class="side-link is-active" href="charactersettings.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">groups</span>キャラクター設定<span class="nav-current"></span></a>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button mobile-menu material-icons-outlined" type="button" aria-label="メニューを開く" aria-controls="app-sidebar" aria-expanded="false">menu</button>
+        <div class="breadcrumbs">ワークスペース <span class="breadcrumb-separator">/</span> <strong>キャラクター設定</strong></div>
+        <a class="topbar-link" href="index.html"><span class="material-icons-outlined" aria-hidden="true">folder_open</span> プロジェクト一覧</a>
+      </header>
+      <section class="page-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> VOICE CAST</p><h1>キャラクター設定</h1><p class="page-subtitle">台本で使うキャラクターを登録・管理します。</p></div>
+        </div>
+        <div class="character-layout">
+          <section class="panel character-form-panel">
+            <div class="panel-heading"><span class="panel-kicker">01 / PROFILE</span><h2>キャラクターを追加</h2><p>名前と声のイメージを登録しましょう。</p></div>
+            <form id="character-form">
+              <label class="field-label" for="character-name">キャラクター名</label>
+              <input id="character-name" class="text-field" type="text" maxlength="40" placeholder="例：あかり" required>
+              <label class="field-label" for="character-voice">ボイス・メモ <span class="optional">任意</span></label>
+              <input id="character-voice" class="text-field" type="text" maxlength="80" placeholder="例：明るく元気な声">
+              <label class="field-label" for="character-color">イメージカラー</label>
+              <div class="color-field"><input id="character-color" type="color" value="#8574d6" aria-label="イメージカラー"><span>一覧や台本での目印になります</span></div>
+              <button type="submit" class="primary-button full-button"><span class="material-icons-outlined" aria-hidden="true">person_add</span> キャラクターを登録</button>
+            </form>
+            <div class="form-tip"><span class="material-icons-outlined" aria-hidden="true">info_outline</span><p>キャラクターはすべてのプロジェクトで共通して使えます。</p></div>
+          </section>
+          <section class="panel cast-panel">
+            <div class="cast-heading"><div><span class="panel-kicker">YOUR VOICE CAST</span><h2>登録キャラクター <span id="cast-count" class="count-pill">0</span></h2></div><span class="cast-sparkle material-icons-outlined" aria-hidden="true">auto_awesome</span></div>
+            <div id="character-list" class="character-list"></div>
+            <div id="character-empty" class="character-empty"><span class="empty-illustration material-icons-outlined" aria-hidden="true">person_outline</span><h3>キャラクターはまだいません</h3><p>左のフォームから最初のキャラクターを登録してください。</p></div>
+          </section>
+        </div>
+        <div id="app-notice" class="notice hidden" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>

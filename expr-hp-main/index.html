@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>ymm4台本作成ツール｜プロジェクト</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+
+</head>
+<body data-page="projects" class="app-body">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="メインメニュー">
+      <a class="brand" href="index.html"><span class="brand-mark material-icons-outlined" aria-hidden="true">graphic_eq</span><span>台本作成</span></a>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <a class="side-link is-active" href="index.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">folder_open</span>プロジェクトを選択<span class="nav-current"></span></a>
+        <a class="side-link" href="charactersettings.html"><span class="nav-icon material-icons-outlined" aria-hidden="true">groups</span>キャラクター設定</a>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-button mobile-menu material-icons-outlined" type="button" aria-label="メニューを開く" aria-controls="app-sidebar" aria-expanded="false">menu</button>
+        <div class="breadcrumbs">ワークスペース <span class="breadcrumb-separator">/</span> <strong>プロジェクト</strong></div>
+        <a class="topbar-link" href="charactersettings.html"><span class="material-icons-outlined" aria-hidden="true">groups</span> キャラクター設定</a>
+      </header>
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE SPACE</p>
+            <h1>プロジェクト</h1>
+          </div>
+          <button type="button" class="primary-button" data-open-project-modal><span class="material-icons-outlined" aria-hidden="true">add</span> 新しいプロジェクト</button>
+        </div>
+
+        <section class="summary-grid" aria-label="ワークスペースの概要">
+          <article class="summary-card"><span class="summary-icon lavender material-icons-outlined" aria-hidden="true">folder_open</span><div><span class="summary-label">プロジェクト</span><strong id="project-count">0</strong></div><span class="summary-caption">すべて</span></article>
+          <article class="summary-card"><span class="summary-icon peach material-icons-outlined" aria-hidden="true">chat_bubble_outline</span><div><span class="summary-label">台本のセリフ</span><strong id="line-count">0</strong></div><span class="summary-caption">合計</span></article>
+          <article class="summary-card"><span class="summary-icon mint material-icons-outlined" aria-hidden="true">groups</span><div><span class="summary-label">キャラクター</span><strong id="character-count">0</strong></div><span class="summary-caption">登録済み</span></article>
+        </section>
+
+        <div class="section-heading">
+          <div><h2>最近のプロジェクト</h2><p>作業を続けるプロジェクトを選んでください。</p></div>
+          <label class="search-box"><span class="material-icons-outlined" aria-hidden="true">search</span><input id="project-search" type="search" placeholder="プロジェクトを検索" aria-label="プロジェクトを検索"></label>
+        </div>
+        <div id="project-list" class="project-grid"></div>
+        <div id="project-empty" class="empty-state hidden">
+          <span class="empty-illustration material-icons-outlined" aria-hidden="true">create_new_folder</span><h3 id="empty-title">最初のプロジェクトを作成しましょう</h3>
+          <p id="empty-description">プロジェクトを作成すると、ここから台本の編集を始められます。</p>
+          <button type="button" class="primary-button" data-open-project-modal><span class="material-icons-outlined" aria-hidden="true">add</span> プロジェクトを作成</button>
+        </div>
+        <div id="app-notice" class="notice hidden" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close material-icons-outlined" data-close-project-modal aria-label="閉じる">close</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> NEW PROJECT</p>
+      <h2 id="modal-title">新しいプロジェクト</h2>
+      <p class="modal-description">あとからタイトルや内容を変更できます。</p>
+      <form id="project-form">
+        <label class="field-label" for="project-name">プロジェクト名</label>
+        <input id="project-name" class="text-field" type="text" maxlength="80" placeholder="例：週末のおでかけ紹介" required>
+        <label class="field-label" for="project-description">メモ <span class="optional">任意</span></label>
+        <textarea id="project-description" class="text-field" rows="3" maxlength="240" placeholder="動画の内容やアイデアをメモ"></textarea>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-project-modal>キャンセル</button><button type="submit" class="primary-button">作成して編集 <span class="material-icons-outlined" aria-hidden="true">arrow_forward</span></button></div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>
